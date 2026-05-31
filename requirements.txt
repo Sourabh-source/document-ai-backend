@@ -1,0 +1,22 @@
+# Phase 1 MVP — Python 3.11+
+# PaddleOCR 3.x uses PaddleOCR.predict(); 2.x uses .ocr(). Code supports both.
+#
+# Windows CPU note: if `pip install paddlepaddle` fails from PyPI, install the CPU wheel from the
+# official index, then re-run: `pip install -r requirements.txt`
+#   pip install paddlepaddle==3.2.0 -i https://www.paddlepaddle.org.cn/packages/stable/cpu/
+#
+# OpenCV: `opencv-python-headless` avoids GUI deps on servers; use `opencv-python` instead if you
+# need GUI codecs (functionally equivalent for this API).
+
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+python-multipart>=0.0.9
+pydantic-settings>=2.6.0,<3.0.0
+numpy>=1.24.0,<3.0.0
+Pillow>=10.0.0
+opencv-python-headless>=4.9.0.80
+PyMuPDF>=1.24.0
+paddleocr==3.5.0
+# Paddle 3.3.0+ breaks CPU inference (PIR → oneDNN): ConvertPirAttribute2RuntimeAttribute.
+# Stay on 3.2.x until https://github.com/PaddlePaddle/Paddle/issues/77340 is fixed.
+paddlepaddle>=3.2.0,<3.3.0

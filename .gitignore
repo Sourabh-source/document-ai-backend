@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.env
+.env.*
+!.env.example
+
+# Uploaded binaries (keep directory via .gitkeep)
+uploads/*
+!uploads/.gitkeep
+
+outputs/*
+!outputs/.gitkeep
